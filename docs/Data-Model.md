@@ -1,0 +1,3 @@
+# Conceptual data model
+
+V1 entities: Product(Id, SKU, Name, SalePrice, ReorderLevel); StockBalance(ProductId, Quantity, InventoryValue); StockMovement(Id, ProductId, QuantityDelta, CostValueDelta, SourceId, Timestamp); Receipt(Id, Timestamp, Lines); ReceiptLine(ProductId, Quantity, UnitCost); Sale(Id, Timestamp, Status, Lines); SaleLine(ProductId, Quantity, UnitPriceAtSale, DiscountRate, NetAmount, CostAtSale). IDs stable; SKU unique; quantities integer; money decimal. Product 1:N movements; Sale/Receipt 1:N lines. Derive average from inventory value/quantity when nonzero. V3 adds PurchaseOrder, GoodsReceipt, Customer, Supplier, ReturnLine referencing SaleLine, Payment and Refund referencing Sale. No physical database schema yet.
