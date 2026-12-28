@@ -81,3 +81,17 @@ The cumulative return limit and basic settlement policy are now drafted. Confirm
 Example: 50 units at 1,000 plus receipt of 50 at 1,200 yields 100 units valued at 110,000 and average cost 1,100.
 
 Scope note: These are adopted design requirements, not implemented features. Purchase orders, credit sales and returns may be staged after the initial Course 14 core. Detailed accounting, tax, concurrency, damaged goods and rounding policies remain open.
+
+## Pricing and controls
+- BR-049: V1 supports line percentage discounts from 0 to 100 inclusive; fixed and invoice-level discounts deferred.
+- BR-050: Calculate line net amount from quantity, historical unit price and discount.
+- BR-051: Calculate gross profit from net sales less historical COGS.
+- BR-052: Below-cost sale requires explicit confirmation; authorization deferred.
+- BR-053: Preserve finalized line discount and net amount.
+- BR-054: Use a single configured currency; V1 assumes two decimal places and midpoint rounding away from zero for monetary line totals.
+- BR-055: Retain inventory value and quantity; derive average without prematurely rounding unit cost. On final depletion allocate remaining inventory value to COGS.
+- BR-056: Low-stock alert when recorded quantity is at or below reorder threshold.
+- BR-057: Finalized sales cannot be finalized again.
+- BR-058: V1 is session-only and must warn before exit.
+
+Scope precedence: Project-Scope.md defines staged delivery; advanced rules are target design, not V1 commitments. Invoice-level discount allocation, damaged returns and tax remain deferred. BR-018 refers to original effective sale value, not necessarily cash received; settlement rules determine actual refund.
