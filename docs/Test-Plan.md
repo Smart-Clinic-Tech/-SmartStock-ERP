@@ -1,0 +1,3 @@
+# Acceptance tests
+
+T01 duplicate SKU rejected; T02 blank name rejected; T03 receipt 50@1000 then 50@1200 -> qty100/value110000/avg1100; T04 zero/negative receipt rejected unchanged; T05 sale 5@1500 with 10% discount and cost1000 -> net6750/COGS5000/profit1750; T06 repeated SKU aggregate exceeds stock -> reject all; T07 exact stock sale -> zero balance; T08 cancel draft unchanged; T09 double finalize rejected; T10 below-cost sale requires confirmation; T11 historical cost unchanged after new receipt; T12 low stock at threshold; T13 exit warns of session loss; T14 rounding residual reconciled on final stock depletion. V3: cumulative returns, partial receipt limits, debt/refund examples in Business-Rules.md. All tests planned, none executed.
