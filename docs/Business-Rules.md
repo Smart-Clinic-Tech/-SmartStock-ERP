@@ -1,10 +1,10 @@
 # Business Rules — SmartStock ERP
 
-Status: Draft, discussed 2026-12-28. Not implemented or tested. Costing policy remains proposed pending review.
+Status: Draft, discussed 2026-12-28. Not implemented or tested. Moving weighted average is adopted as a design policy; detailed valuation and rounding remain open.
 
 ## Inventory
 - BR-001: Each product has a recorded stock balance.
-- BR-002: Completing a purchase increases stock.
+- BR-002: Finalizing a goods receipt increases stock.
 - BR-003: Completing a sale decreases stock.
 - BR-004: Users can view the current recorded stock balance; physical stock may differ.
 - BR-005: Sales cannot exceed available stock.
@@ -17,9 +17,9 @@ Status: Draft, discussed 2026-12-28. Not implemented or tested. Costing policy r
 - BR-010: Update stock on invoice finalization, not while drafting; all effects should succeed together or leave state unchanged.
 - BR-011: Canceling a draft invoice does not affect stock.
 
-## Costing (proposed moving weighted average)
+## Costing (moving weighted average)
 - BR-012: Maintain current inventory cost.
-- BR-013: Recalculate average cost when a purchase is finalized.
+- BR-013: Recalculate average cost when a goods receipt is finalized.
 - BR-014: Use the current average cost to determine cost of goods sold.
 - BR-015: Preserve historical unit cost and sale price on finalized invoice lines.
 
@@ -61,3 +61,23 @@ Cumulative return quantity limits, damaged returns, refund rounding, payment met
 
 ### Remaining decisions
 The cumulative return limit and basic settlement policy are now drafted. Confirm damaged goods, discount allocation and rounding, payment methods, overpayment handling, stock reconciliation, and inventory valuation after returns before implementation. These rules are not implemented or tested in C#.
+
+## Purchasing and goods receipts
+- BR-037: Creating a purchase order does not increase stock.
+- BR-038: Finalizing a goods receipt increases stock by the actual received quantity only.
+- BR-039: Each receipt references its original purchase order and relevant lines.
+- BR-040: Cumulative finalized receipts cannot exceed ordered quantity per line.
+- BR-041: Receipt quantities must be positive.
+- BR-042: Derive pending, partially received and fully received status from finalized quantities.
+- BR-043: Rejected receipts have no inventory effects.
+
+## Inventory costing details
+- BR-044: Recalculate moving weighted average cost on finalized receipt.
+- BR-045: Include only actually received quantities and their acquisition cost.
+- BR-046: Weight costs by quantities; guard against zero denominator.
+- BR-047: Use decimal for monetary calculations; define rounding separately.
+- BR-048: Do not change historical sale costs when average cost changes.
+
+Example: 50 units at 1,000 plus receipt of 50 at 1,200 yields 100 units valued at 110,000 and average cost 1,100.
+
+Scope note: These are adopted design requirements, not implemented features. Purchase orders, credit sales and returns may be staged after the initial Course 14 core. Detailed accounting, tax, concurrency, damaged goods and rounding policies remain open.
