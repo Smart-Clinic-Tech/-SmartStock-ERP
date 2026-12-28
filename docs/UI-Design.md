@@ -1,0 +1,3 @@
+# UI design specification
+
+Main window: navigation to Products, Stock Receipts, Sales, Inventory, Reports. Products: searchable ListView and edit form; Receipts: product selector, NumericUpDown quantity, cost, preview and confirm; Sales: line list, quantity, price, discount, totals, finalize/cancel; Inventory: SKU, balance, average cost, low-stock filter; Reports: session sales and gross profit. ErrorProvider for field validation; MessageBox for confirmations; DateTimePicker for report filters where relevant. Keyboard-friendly tab order and explicit session-only warning. Textual wireframes only, not rendered mockups.
