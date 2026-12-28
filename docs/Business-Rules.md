@@ -32,3 +32,32 @@ Status: Draft, discussed 2026-12-28. Not implemented or tested. Costing policy r
 
 ## Open questions
 Cumulative return quantity limits, damaged returns, refund rounding, payment methods, stock reconciliation, and inventory valuation after returns. These require further analysis before implementation.
+
+## Return validation
+- BR-021: Cumulative finalized returned quantity must not exceed original sold quantity per invoice line.
+- BR-022: Return quantity must be positive.
+- BR-023: Include all prior finalized returns when validating remaining returnable quantity.
+- BR-024: Rejected returns have no inventory or financial effects.
+
+## Payments
+- BR-025: Preserve the original invoice total.
+- BR-026: Record each payment independently, linked to its invoice.
+- BR-027: Record payment date and amount.
+- BR-028: Total payments equal the sum of finalized payments.
+- BR-029: Calculate outstanding balance from net sales and net payments (payments less finalized refunds).
+- BR-030: Payment amounts must be positive.
+
+## Settlement (proposed policy)
+- BR-031: Net sales equal original invoice total minus finalized return amounts.
+- BR-032: Apply returns against outstanding invoice debt first.
+- BR-033: If net payments exceed net sales, the difference is refundable.
+- BR-034: Record refunds independently and link them to the invoice.
+- BR-035: Include prior finalized refunds to prevent duplicate refunds.
+- BR-036: Preserve original finalized transaction records.
+
+### Acceptance examples
+- Invoice 10,000; payments 7,500; returns 4,000; no prior refunds: net sales 6,000; debt 0; refundable 1,500.
+- Invoice 20,000; payments 12,000; returns 5,000; no prior refunds: net sales 15,000; debt 3,000; refundable 0.
+
+### Remaining decisions
+The cumulative return limit and basic settlement policy are now drafted. Confirm damaged goods, discount allocation and rounding, payment methods, overpayment handling, stock reconciliation, and inventory valuation after returns before implementation. These rules are not implemented or tested in C#.
